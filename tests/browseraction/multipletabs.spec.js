@@ -13,7 +13,8 @@ test('Handling Multiple Tabs', async ({ browser }) => {
         ]
     )
 
-    await expect(page2).toHaveURL('https://the-internet.herokuapp.com/windows/new')
+    await expect(page2).toHaveURL('https://the-internet.herokuapp.com/windows/new1') // changed URL to make TC failed.
     await expect(page.getByText('Opening a new window')).toBeVisible()
 
 })
+
