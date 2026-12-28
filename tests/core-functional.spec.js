@@ -1,5 +1,5 @@
 
-import {test, expect} from '@playwright/test';
+import {test, expect} from '../fixtures/base.fixture';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage'
 import { CheckoutPage } from '../pages/CheckoutPage'
@@ -8,7 +8,7 @@ import { testData } from '../Utils/test-data';
 
 test.describe('TC01-TC10: Core Functional Tests', () => {
 
-    let loginPage;
+    /*let loginPage;
     let inventoryPage;
     let cartPage;
     let checkoutPage;
@@ -18,10 +18,10 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
         inventoryPage = new InventoryPage(page);
         cartPage = new CartPage(page);
         checkoutPage = new CheckoutPage(page);
-    });
+    });*/ // Commenting this code as using custom fixture now.....
 
     // TC01 - Valid Login
-    test('TC01 - Login with valid credentials', async ({ page }) => {
+    test('TC01 - Login with valid credentials', async ({ page,loginPage,inventoryPage }) => {
         await loginPage.login(
             testData.users.standard,
             testData.password
@@ -32,7 +32,7 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
     });
 
     // TC02 - Invalid Password
-    test('TC02 - Login with invalid password', async ({ page }) => {
+    test('TC02 - Login with invalid password', async ({ loginPage }) => {
         await loginPage.login(
             testData.users.standard,
             'wrong_password'
@@ -43,7 +43,7 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
     });
 
     // TC03 - Empty Credentials
-    test('TC03 - Login with empty credentials', async () => {
+    test('TC03 - Login with empty credentials', async ({loginPage}) => {
         await loginPage.navigate();
         await loginPage.clickLogin();
 
@@ -52,7 +52,7 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
     });
 
     // TC04 - Locked Out User
-    test('TC04 - Login with locked out user', async () => {
+    test('TC04 - Login with locked out user', async ({loginPage}) => {
         await loginPage.login(
             testData.users.lockedOut,
             testData.password
@@ -63,7 +63,7 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
     });
 
     // TC05 - Verify Inventory Products
-    test('TC05 - Verify inventory products are displayed', async () => {
+    test('TC05 - Verify inventory products are displayed', async ({loginPage,inventoryPage}) => {
         await loginPage.login(
             testData.users.standard,
             testData.password
@@ -74,7 +74,7 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
     });
 
     // TC06 - Sort Products Low to High
-    test('TC06 - Sort products by price low to high', async () => {
+    test('TC06 - Sort products by price low to high', async ({loginPage,inventoryPage}) => {
         await loginPage.login(
             testData.users.standard,
             testData.password
@@ -96,7 +96,7 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
     });
 
     // TC07 - Add Product to Cart
-    test('TC07 - Add product to cart', async () => {
+    test('TC07 - Add product to cart', async ({loginPage,inventoryPage}) => {
         await loginPage.login(
             testData.users.standard,
             testData.password
@@ -108,7 +108,7 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
     });
 
     // TC08 - Remove Product from Cart
-    test('TC08 - Remove product from cart', async () => {
+    test('TC08 - Remove product from cart', async ({loginPage,inventoryPage, cartPage}) => {
         await loginPage.login(
             testData.users.standard,
             testData.password
@@ -126,7 +126,7 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
     });
 
     // TC09 - Checkout with Missing First Name
-    test('TC09 - Checkout with missing first name', async () => {
+    test('TC09 - Checkout with missing first name', async ({loginPage,inventoryPage, cartPage,checkoutPage}) => {
         await loginPage.login(
             testData.users.standard,
             testData.password
@@ -149,7 +149,7 @@ test.describe('TC01-TC10: Core Functional Tests', () => {
     });
 
     // TC10 - Successful Checkout
-    test('TC10 - Complete successful checkout', async ({ page }) => {
+    test('TC10 - Complete successful checkout', async ({ page,loginPage,inventoryPage,cartPage,checkoutPage  }) => {
         await loginPage.login(
             testData.users.standard,
             testData.password

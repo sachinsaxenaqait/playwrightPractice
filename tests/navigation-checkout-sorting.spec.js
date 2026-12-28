@@ -1,5 +1,5 @@
 
-import {test, expect} from '@playwright/test';
+import {test, expect} from '../fixtures/base.fixture';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage'
 import { CheckoutPage } from '../pages/CheckoutPage'
@@ -8,16 +8,16 @@ import { testData } from '../Utils/test-data';
 
 test.describe('TC15-TC22: Navigation, Checkout and Sorting', () => {
 
-    let loginPage;
+    /*let loginPage;
     let inventoryPage;
     let cartPage;
-    let checkoutPage;
+    let checkoutPage;*/
 
-    test.beforeEach(async ({ page }) => {
-        loginPage = new LoginPage(page);
+    test.beforeEach(async ({ loginPage }) => {
+        /*loginPage = new LoginPage(page);
         inventoryPage = new InventoryPage(page);
         cartPage = new CartPage(page);
-        checkoutPage = new CheckoutPage(page);
+        checkoutPage = new CheckoutPage(page);*/
 
         await loginPage.login(
             testData.users.standard,
@@ -26,7 +26,7 @@ test.describe('TC15-TC22: Navigation, Checkout and Sorting', () => {
     });
 
     // TC15 - Cart Persistence
-    test('TC15 - Verify cart persists after navigation', async () => {
+    test('TC15 - Verify cart persists after navigation', async ({inventoryPage,cartPage}) => {
 
         await inventoryPage.addProductToCart('sauce-labs-backpack');
         await inventoryPage.openCart();
@@ -39,7 +39,7 @@ test.describe('TC15-TC22: Navigation, Checkout and Sorting', () => {
     });
 
     // TC16 - Continue Shopping
-    test('TC16 - Verify Continue Shopping button', async ({ page }) => {
+    test('TC16 - Verify Continue Shopping button', async ({page,inventoryPage,cartPage}) => {
 
         await inventoryPage.openCart();
         await cartPage.continueShopping();
@@ -49,7 +49,7 @@ test.describe('TC15-TC22: Navigation, Checkout and Sorting', () => {
     });
 
     // TC17 - Missing Last Name
-    test('TC17 - Checkout with missing last name', async () => {
+    test('TC17 - Checkout with missing last name', async ({inventoryPage,cartPage, checkoutPage}) => {
 
         await inventoryPage.addProductToCart('sauce-labs-backpack');
         await inventoryPage.openCart();
@@ -68,7 +68,7 @@ test.describe('TC15-TC22: Navigation, Checkout and Sorting', () => {
     });
 
     // TC18 - Missing Postal Code
-    test('TC18 - Checkout with missing postal code', async () => {
+    test('TC18 - Checkout with missing postal code', async ({inventoryPage,cartPage,checkoutPage}) => {
 
         await inventoryPage.addProductToCart('sauce-labs-backpack');
         await inventoryPage.openCart();
@@ -87,7 +87,7 @@ test.describe('TC15-TC22: Navigation, Checkout and Sorting', () => {
     });
 
     // TC19 - Cancel Checkout
-    test('TC19 - Cancel checkout and return to cart', async ({ page }) => {
+    test('TC19 - Cancel checkout and return to cart', async ({page,inventoryPage,cartPage, checkoutPage}) => {
 
         await inventoryPage.addProductToCart('sauce-labs-backpack');
         await inventoryPage.openCart();
@@ -106,7 +106,7 @@ test.describe('TC15-TC22: Navigation, Checkout and Sorting', () => {
     });
 
     // TC20 - Sort Z to A
-    test('TC20 - Sort products by name Z to A', async () => {
+    test('TC20 - Sort products by name Z to A', async ({inventoryPage}) => {
 
         await inventoryPage.sortProducts('za');
 
@@ -120,7 +120,7 @@ test.describe('TC15-TC22: Navigation, Checkout and Sorting', () => {
     });
 
     // TC21 - Sort Price High to Low
-    test('TC21 - Sort products by price high to low', async () => {
+    test('TC21 - Sort products by price high to low', async ({inventoryPage}) => {
 
         await inventoryPage.sortProducts('hilo');
 
@@ -138,7 +138,7 @@ test.describe('TC15-TC22: Navigation, Checkout and Sorting', () => {
     });
 
     // TC22 - Logout and Protected Page Access
-    test('TC22 - Logout and verify inventory access is restricted', async ({ page }) => {
+    test('TC22 - Logout and verify inventory access is restricted', async ({page,inventoryPage, loginPage}) => {
 
         await inventoryPage.logout();
 

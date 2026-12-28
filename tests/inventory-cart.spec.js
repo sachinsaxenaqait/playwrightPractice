@@ -1,5 +1,5 @@
 
-import {test, expect} from '@playwright/test';
+import { test, expect } from '../fixtures/base.fixture';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage'
 import { CartPage } from '../pages/CartPage'
@@ -7,14 +7,7 @@ import { testData } from '../Utils/test-data';
 
 test.describe('TC11-TC14: Inventory and Cart Tests', () => {
 
-    let loginPage;
-    let inventoryPage;
-    let cartPage;
-
-    test.beforeEach(async ({ page }) => {
-        loginPage = new LoginPage(page);
-        inventoryPage = new InventoryPage(page);
-        cartPage = new CartPage(page);
+    test.beforeEach(async ({ loginPage }) => {
 
         await loginPage.login(
             testData.users.standard,
@@ -23,7 +16,7 @@ test.describe('TC11-TC14: Inventory and Cart Tests', () => {
     });
 
     // TC11 - Product Details
-    test('TC11 - Verify product details page navigation', async ({ page }) => {
+    test('TC11 - Verify product details page navigation', async ({ page, inventoryPage }) => {
 
         await inventoryPage.openProductDetails(4);
 
@@ -37,7 +30,7 @@ test.describe('TC11-TC14: Inventory and Cart Tests', () => {
     });
 
     // TC12 - Product Image and Description
-    test('TC12 - Verify product image and description', async () => {
+    test('TC12 - Verify product image and description', async ({ inventoryPage }) => {
 
         await inventoryPage.openProductDetails(4);
 
@@ -52,7 +45,7 @@ test.describe('TC11-TC14: Inventory and Cart Tests', () => {
     });
 
     // TC13 - Add Multiple Products
-    test('TC13 - Add multiple products to cart', async () => {
+    test('TC13 - Add multiple products to cart', async ({ inventoryPage, cartPage }) => {
 
         await inventoryPage.addProductToCart('sauce-labs-backpack');
         await inventoryPage.addProductToCart('sauce-labs-bike-light');
@@ -66,7 +59,7 @@ test.describe('TC11-TC14: Inventory and Cart Tests', () => {
     });
 
     // TC14 - Verify Cart Quantity
-    test('TC14 - Verify cart quantity for multiple products', async () => {
+    test('TC14 - Verify cart quantity for multiple products', async ({ inventoryPage, cartPage }) => {
 
         for (const product of testData.products) {
             await inventoryPage.addProductToCart(product);
