@@ -1,6 +1,7 @@
 
 const testData = {
     baseURL: 'https://www.saucedemo.com',
+    apibaseURL : 'https://jsonplaceholder.typicode.com',
 
     users: {
         standard: 'standard_user',
